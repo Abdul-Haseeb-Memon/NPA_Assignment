@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPA Assignment – Abdul Haseeb Memon – 23BSCYS038</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Montserrat:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1B2A;--navy2:#1B2E45;--crimson:#C0392B;--crimson2:#E74C3C;
+  --gold:#D4A017;--gold2:#F0C040;
+  --teal:#1ABC9C;--teal2:#2ECC71;
+  --sky:#2980B9;--sky2:#5DADE2;
+  --purple:#8E44AD;--orange:#E67E22;
+  --paper:#FAFAF7;--paper2:#F0EEE8;
+  --ink:#1A1A1A;--ink2:#3D3D3D;--ink3:#717171;
+  --shadow:0 4px 24px rgba(13,27,42,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Merriweather',Georgia,serif;
+  background:linear-gradient(135deg,#e8e4dc 0%,#f5f3ee 100%);
+  color:var(--ink);min-height:100vh;padding:30px 16px;
+  font-size:13px;line-height:1.75;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.page{max-width:860px;margin:0 auto;background:var(--paper);
+  box-shadow:0 0 0 1px rgba(0,0,0,0.06),var(--shadow);border-radius:4px;overflow:hidden;}
+
+/* COVER */
+.cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#243B55 100%);
+  padding:44px 52px 36px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;
+  border-radius:50%;border:40px solid rgba(212,160,23,0.12);}
+.cover::after{content:'';position:absolute;bottom:-80px;left:30%;width:200px;height:200px;
+  border-radius:50%;border:30px solid rgba(192,57,43,0.10);}
+.cover-top{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.cover h1{font-family:'Montserrat',sans-serif;font-weight:800;font-size:30px;color:#fff;
+  line-height:1.2;margin-bottom:8px;}
+.cover-sub{font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:28px;}
+.cover-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:2;}
+.meta-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  border-radius:8px;padding:14px 16px;backdrop-filter:blur(4px);}
+.meta-label{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.meta-val{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.strip{height:5px;background:linear-gradient(90deg,var(--crimson),var(--gold),var(--teal),var(--sky),var(--purple),var(--orange));}
+.body{padding:44px 52px;}
+
+/* QUESTION */
+.q-block{margin-bottom:40px;page-break-inside:avoid;}
+.q-header{display:flex;align-items:stretch;gap:0;margin-bottom:18px;border-radius:8px;
+  overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);}
+.q-badge{background:var(--crimson);font-family:'Montserrat',sans-serif;font-size:18px;
+  font-weight:800;color:#fff;width:56px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;}
+.q-title-wrap{background:linear-gradient(90deg,#1B2E45,#243B55);padding:14px 20px;
+  display:flex;align-items:center;flex:1;}
+.q-title{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:#fff;}
+.answer{padding:0 0 0 12px;}
+.answer p{color:var(--ink2);margin-bottom:10px;}
+.answer strong{color:var(--navy);}
+
+/* LISTS */
+.steps{list-style:none;padding:0;margin:10px 0 0 0;}
+.steps li{display:flex;gap:14px;margin-bottom:10px;align-items:flex-start;}
+.step-num{background:var(--navy);color:#fff;font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:700;width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.steps li span{color:var(--ink2);font-size:13px;}
+.bullets{list-style:none;padding:0;margin:10px 0;}
+.bullets li{display:flex;gap:10px;margin-bottom:8px;color:var(--ink2);}
+.bullets li::before{content:"▸";color:var(--crimson);flex-shrink:0;font-size:12px;margin-top:2px;}
+
+/* DIAGRAM */
+.diagram-box{background:linear-gradient(135deg,#f8f6f1,#eeebe3);border:1px solid #ddd8cc;
+  border-radius:12px;padding:24px;margin:20px 0;box-shadow:inset 0 2px 8px rgba(0,0,0,0.04);}
+.diagram-label{font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--crimson);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;}
+.diagram-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--crimson),transparent);}
+.note-box{background:linear-gradient(135deg,#fff8e1,#fff3cd);border-left:4px solid var(--gold);
+  border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:12.5px;color:#5a4a00;}
+
+/* TABLES */
+.nice-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px;}
+.nice-table th{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;
+  padding:10px 14px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:0.5px;text-align:left;}
+.nice-table td{padding:9px 14px;border-bottom:1px solid #e8e4d8;color:var(--ink2);vertical-align:top;}
+.nice-table tr:nth-child(even) td{background:#f5f3ee;}
+.nice-table td:first-child{font-weight:700;color:var(--crimson);font-family:'Montserrat',sans-serif;font-size:11px;}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:16px 52px;display:flex;justify-content:space-between;align-items:center;}
+.footer-l{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;
+  color:rgba(255,255,255,0.5);letter-spacing:1px;}
+.footer-r{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);}
+
+.section-break{height:5px;background:linear-gradient(90deg,var(--sky),var(--teal));
+  margin:40px -52px;opacity:0.3;}
+
+/* ── PRINT STYLES ── */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body{background:#fff!important;padding:0!important;font-size:11px;}
+  .page{box-shadow:none!important;border-radius:0!important;max-width:100%!important;}
+  .body{padding:20px 30px!important;}
+  .cover{padding:20px 30px 18px!important;}
+  .cover h1{font-size:22px!important;}
+  .cover-meta{gap:10px!important;}
+  .q-block{page-break-inside:avoid;margin-bottom:24px!important;}
+  .q-header{page-break-after:avoid;}
+  .diagram-box{page-break-inside:avoid;padding:14px!important;margin:10px 0!important;}
+  .section-break{margin:20px -30px!important;}
+  .footer{padding:10px 30px!important;}
+  svg{max-width:100%!important;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-top">Assignment Submission · April 2026</div>
+  <h1>Network Protocols &amp;<br>Architecture (N.P.A)</h1>
+  <div class="cover-sub">NAT · IPv6 · DSL · PPPoE · PPP · Frame Relay · DLCI</div>
+  <div class="cover-meta">
+    <div class="meta-card">
+      <div class="meta-label">Student Name</div>
+      <div class="meta-val">Abdul Haseeb Memon</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Roll Number</div>
+      <div class="meta-val" style="color:var(--gold2)">23BSCYS038</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Subject</div>
+      <div class="meta-val" style="font-size:11px">Network Protocols &amp;<br>Architecture (N.P.A)</div>
+    </div>
+  </div>
+</div>
+<div class="strip"></div>
+
+<div class="body">
+
+<!-- ════════════════ Q1 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q1</div>
+    <div class="q-title-wrap"><div class="q-title">NAT with 50 Computers Using One Public IP</div></div></div>
+  <div class="answer">
+    <p>NAT (Network Address Translation) allows multiple private devices to share a single public IP. Each of the 50 computers gets a private IP (192.168.1.1–50). The router holds the public IP <strong>203.0.113.038</strong> and translates all traffic.</p>
+    <div class="diagram-box">
+      <div class="diagram-label">NAT Full Network Diagram</div>
+      <svg viewBox="0 0 780 285" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="navyG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0D1B2A"/><stop offset="100%" style="stop-color:#1B2E45"/></linearGradient>
+          <linearGradient id="crimG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="tealG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1ABC9C"/><stop offset="100%" style="stop-color:#2ECC71"/></linearGradient>
+          <linearGradient id="lanG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#EBF5FB"/><stop offset="100%" style="stop-color:#D6EAF8"/></linearGradient>
+          <marker id="mR1" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#C0392B"/></marker>
+          <marker id="mB1" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#2980B9"/></marker>
+          <marker id="mG1" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#1ABC9C"/></marker>
+          <marker id="mY1" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#D4A017"/></marker>
+          <filter id="sh1"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.15)"/></filter>
+        </defs>
+        <rect x="6" y="10" width="178" height="262" rx="12" fill="url(#lanG)" stroke="#85C1E9" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <text x="95" y="28" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" fill="#1B4F72" letter-spacing="1.5">PRIVATE LAN</text>
+        <rect x="42" y="36" width="106" height="26" rx="6" fill="url(#navyG)" filter="url(#sh1)"/>
+        <text x="95" y="53" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" fill="#fff">⇄  SWITCH</text>
+        <g font-family="JetBrains Mono,monospace" font-size="8">
+          <rect x="14" y="74" width="76" height="24" rx="4" fill="#fff" stroke="#85C1E9" stroke-width="1"/>
+          <text x="18" y="88" fill="#2C3E50" font-weight="700">🖥 PC 1</text><text x="18" y="96" fill="#C0392B">192.168.1.1</text>
+          <rect x="98" y="74" width="78" height="24" rx="4" fill="#fff" stroke="#85C1E9" stroke-width="1"/>
+          <text x="102" y="88" fill="#2C3E50" font-weight="700">🖥 PC 2</text><text x="102" y="96" fill="#C0392B">192.168.1.2</text>
+          <rect x="14" y="108" width="76" height="24" rx="4" fill="#fff" stroke="#85C1E9" stroke-width="1"/>
+          <text x="18" y="122" fill="#2C3E50" font-weight="700">🖥 PC 3</text><text x="18" y="130" fill="#C0392B">192.168.1.3</text>
+          <rect x="98" y="108" width="78" height="24" rx="4" fill="#fff" stroke="#85C1E9" stroke-width="1"/>
+          <text x="102" y="122" fill="#2C3E50" font-weight="700">🖥 PC 4</text><text x="102" y="130" fill="#C0392B">192.168.1.4</text>
+          <text x="95" y="152" text-anchor="middle" fill="#888" font-size="11">· · ·</text>
+          <text x="95" y="163" text-anchor="middle" fill="#888">50 PCs total</text>
+          <rect x="38" y="172" width="106" height="24" rx="4" fill="#fff" stroke="#85C1E9" stroke-width="1"/>
+          <text x="44" y="186" fill="#2C3E50" font-weight="700">🖥 PC 50</text><text x="44" y="195" fill="#C0392B">192.168.1.50</text>
+        </g>
+        <rect x="10" y="206" width="168" height="58" rx="6" fill="#FFF9E6" stroke="#D4A017" stroke-width="1.2"/>
+        <text x="94" y="220" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#7D6608" letter-spacing="1">NAT TRANSLATION TABLE</text>
+        <text x="16" y="233" font-family="JetBrains Mono,monospace" font-size="7" fill="#C0392B">192.168.1.1:1234 → 203.0.113.038:5001</text>
+        <text x="16" y="244" font-family="JetBrains Mono,monospace" font-size="7" fill="#27AE60">192.168.1.2:4444 → 203.0.113.038:5002</text>
+        <text x="16" y="255" font-family="JetBrains Mono,monospace" font-size="7" fill="#2980B9">192.168.1.3:8080 → 203.0.113.038:5003</text>
+        <line x1="65" y1="62" x2="53" y2="74" stroke="#85C1E9" stroke-width="1.2"/>
+        <line x1="95" y1="62" x2="138" y2="74" stroke="#85C1E9" stroke-width="1.2"/>
+        <line x1="75" y1="62" x2="53" y2="108" stroke="#85C1E9" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="115" y1="62" x2="138" y2="108" stroke="#85C1E9" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="184" y1="140" x2="274" y2="140" stroke="#C0392B" stroke-width="2.5" marker-end="url(#mR1)"/>
+        <text x="229" y="133" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#C0392B">REQUEST</text>
+        <text x="229" y="153" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">Src: 192.168.1.1</text>
+        <rect x="278" y="88" width="150" height="108" rx="12" fill="url(#crimG)" filter="url(#sh1)"/>
+        <text x="353" y="114" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">NAT ROUTER</text>
+        <line x1="298" y1="122" x2="408" y2="122" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="353" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="600" fill="rgba(255,255,255,0.7)">Inside: 192.168.1.254</text>
+        <line x1="298" y1="150" x2="408" y2="150" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="353" y="166" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="600" fill="rgba(255,255,255,0.7)">Outside: 203.0.113.038</text>
+        <text x="353" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">Port mapping active</text>
+        <line x1="430" y1="140" x2="508" y2="140" stroke="#2980B9" stroke-width="2.5" marker-end="url(#mB1)"/>
+        <text x="469" y="133" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#2980B9">NAT'd PKT</text>
+        <ellipse cx="567" cy="122" rx="52" ry="30" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1.3"/>
+        <ellipse cx="598" cy="142" rx="42" ry="25" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1.3"/>
+        <ellipse cx="540" cy="145" rx="38" ry="22" fill="#D6EAF8" stroke="#5DADE2" stroke-width="1.3"/>
+        <text x="569" y="143" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#1A5276">INTERNET</text>
+        <line x1="620" y1="140" x2="678" y2="140" stroke="#1ABC9C" stroke-width="2.5" marker-end="url(#mG1)"/>
+        <rect x="682" y="98" width="90" height="84" rx="10" fill="url(#tealG)" filter="url(#sh1)"/>
+        <text x="727" y="127" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">WEB</text>
+        <text x="727" y="141" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">SERVER</text>
+        <text x="727" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.85)">8.8.4.4:80</text>
+        <path d="M727 182 Q727 240 560 248 Q450 255 353 238 Q290 230 184 236 Q140 240 95 234" stroke="#D4A017" stroke-width="1.8" fill="none" stroke-dasharray="7,4" marker-end="url(#mY1)"/>
+        <text x="460" y="268" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#D4A017">REPLY — Router reverses NAT → forwards to correct PC</text>
+      </svg>
+    </div>
+    <p><strong>How PAT Works:</strong> When PC1 sends a request, the router replaces 192.168.1.1 with 203.0.113.038 and adds a unique port (e.g., 5001). The reply comes back to port 5001, and the router maps it back to PC1. All 50 PCs share one IP using different ports — this is <em>Port Address Translation (PAT)</em>.</p>
+  </div>
+</div>
+
+<!-- ════════════════ Q2 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q2</div>
+    <div class="q-title-wrap"><div class="q-title">Upgrading a Network from IPv4 to IPv6</div></div></div>
+  <div class="answer">
+    <div class="diagram-box">
+      <div class="diagram-label">IPv4 → IPv6 Migration Roadmap</div>
+      <svg viewBox="0 0 740 110" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="sg1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="sg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8E44AD"/><stop offset="100%" style="stop-color:#9B59B6"/></linearGradient>
+          <linearGradient id="sg3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="sg4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#1ABC9C"/><stop offset="100%" style="stop-color:#2ECC71"/></linearGradient>
+          <marker id="af" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#bbb"/></marker>
+        </defs>
+        <g font-family="Montserrat,sans-serif">
+          <circle cx="46" cy="48" r="18" fill="url(#sg1)"/><text x="46" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+          <text x="46" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Audit</text><text x="46" y="94" text-anchor="middle" font-size="7" fill="#666">Infra</text>
+          <line x1="64" y1="48" x2="82" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="100" cy="48" r="18" fill="url(#sg1)" fill-opacity="0.85"/><text x="100" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2</text>
+          <text x="100" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Plan</text><text x="100" y="94" text-anchor="middle" font-size="7" fill="#666">IPv6 Scheme</text>
+          <line x1="118" y1="48" x2="136" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="154" cy="48" r="18" fill="url(#sg2)"/><text x="154" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+          <text x="154" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Dual</text><text x="154" y="94" text-anchor="middle" font-size="7" fill="#666">Stack Mode</text>
+          <line x1="172" y1="48" x2="190" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="208" cy="48" r="18" fill="url(#sg2)" fill-opacity="0.85"/><text x="208" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text>
+          <text x="208" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Config</text><text x="208" y="94" text-anchor="middle" font-size="7" fill="#666">Routers</text>
+          <line x1="226" y1="48" x2="244" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="262" cy="48" r="18" fill="url(#sg3)"/><text x="262" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">5</text>
+          <text x="262" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Update</text><text x="262" y="94" text-anchor="middle" font-size="7" fill="#666">DNS/AAAA</text>
+          <line x1="280" y1="48" x2="298" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="316" cy="48" r="18" fill="url(#sg3)" fill-opacity="0.85"/><text x="316" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">6</text>
+          <text x="316" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Migrate</text><text x="316" y="94" text-anchor="middle" font-size="7" fill="#666">Servers</text>
+          <line x1="334" y1="48" x2="352" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="370" cy="48" r="18" fill="url(#sg4)"/><text x="370" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">7</text>
+          <text x="370" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Train</text><text x="370" y="94" text-anchor="middle" font-size="7" fill="#666">Staff</text>
+          <line x1="388" y1="48" x2="406" y2="48" stroke="#ddd" stroke-width="1.5" marker-end="url(#af)"/>
+          <circle cx="424" cy="48" r="18" fill="url(#sg4)" fill-opacity="0.85"/><text x="424" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">8</text>
+          <text x="424" y="84" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">Phase Out</text><text x="424" y="94" text-anchor="middle" font-size="7" fill="#666">IPv4</text>
+          <rect x="480" y="14" width="12" height="12" rx="2" fill="url(#sg1)"/><text x="496" y="24" font-size="8.5" fill="#333">Assessment</text>
+          <rect x="480" y="32" width="12" height="12" rx="2" fill="url(#sg2)"/><text x="496" y="42" font-size="8.5" fill="#333">Transition</text>
+          <rect x="480" y="50" width="12" height="12" rx="2" fill="url(#sg3)"/><text x="496" y="60" font-size="8.5" fill="#333">Configuration</text>
+          <rect x="480" y="68" width="12" height="12" rx="2" fill="url(#sg4)"/><text x="496" y="78" font-size="8.5" fill="#333">Completion</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li><div class="step-num">1</div><span><strong>Audit infrastructure</strong> – List all devices and check IPv6 support.</span></li>
+      <li><div class="step-num">2</div><span><strong>Plan IPv6 scheme</strong> – Obtain IPv6 prefix from ISP (e.g., 2001:db8::/32) and design subnets.</span></li>
+      <li><div class="step-num">3</div><span><strong>Enable Dual-Stack</strong> – Run IPv4 and IPv6 simultaneously during transition.</span></li>
+      <li><div class="step-num">4</div><span><strong>Configure routers &amp; switches</strong> – Enable OSPFv3/RIPng, update firewall rules.</span></li>
+      <li><div class="step-num">5</div><span><strong>Update DNS</strong> – Add AAAA records alongside existing A records.</span></li>
+      <li><div class="step-num">6</div><span><strong>Migrate servers</strong> – Bind services to IPv6 addresses, test connectivity.</span></li>
+      <li><div class="step-num">7</div><span><strong>Train staff &amp; monitor</strong> – Track IPv6 traffic, errors, performance.</span></li>
+      <li><div class="step-num">8</div><span><strong>Phase out IPv4</strong> – Remove IPv4 configuration once IPv6 is fully verified.</span></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════════ Q3 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q3</div>
+    <div class="q-title-wrap"><div class="q-title">Problems with NAT in Online Gaming &amp; VoIP</div></div></div>
+  <div class="answer">
+    <div class="diagram-box">
+      <div class="diagram-label">NAT Problems — Visual Overview</div>
+      <svg viewBox="0 0 740 126" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="p1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="p2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#E67E22"/><stop offset="100%" style="stop-color:#F39C12"/></linearGradient>
+          <linearGradient id="p3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8E44AD"/><stop offset="100%" style="stop-color:#9B59B6"/></linearGradient>
+          <linearGradient id="p4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="p5" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#16A085"/><stop offset="100%" style="stop-color:#1ABC9C"/></linearGradient>
+        </defs>
+        <g font-family="Montserrat,sans-serif">
+          <rect x="4" y="10" width="136" height="108" rx="9" fill="url(#p1)" opacity="0.1" stroke="#C0392B" stroke-width="1.2"/>
+          <rect x="4" y="10" width="136" height="28" rx="9" fill="url(#p1)"/><rect x="4" y="28" width="136" height="10" fill="url(#p1)"/>
+          <text x="72" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Port Blocking</text>
+          <text x="12" y="54" font-size="7.5" fill="#7B241C" font-weight="700">🎮</text><text x="24" y="54" font-size="7.5" fill="#555">Cannot host P2P sessions</text>
+          <line x1="12" y1="84" x2="130" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="12" y="98" font-size="7.5" fill="#7B241C" font-weight="700">📞</text><text x="24" y="98" font-size="7.5" fill="#555">Calls blocked/dropped</text>
+
+          <rect x="148" y="10" width="136" height="108" rx="9" fill="url(#p2)" opacity="0.1" stroke="#E67E22" stroke-width="1.2"/>
+          <rect x="148" y="10" width="136" height="28" rx="9" fill="url(#p2)"/><rect x="148" y="28" width="136" height="10" fill="url(#p2)"/>
+          <text x="216" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">High Latency</text>
+          <text x="156" y="54" font-size="7.5" fill="#784212" font-weight="700">🎮</text><text x="168" y="54" font-size="7.5" fill="#555">Translation delay → lag spikes</text>
+          <line x1="156" y1="84" x2="274" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="156" y="98" font-size="7.5" fill="#784212" font-weight="700">📞</text><text x="168" y="98" font-size="7.5" fill="#555">Audio jitter, poor quality</text>
+
+          <rect x="292" y="10" width="136" height="108" rx="9" fill="url(#p3)" opacity="0.1" stroke="#8E44AD" stroke-width="1.2"/>
+          <rect x="292" y="10" width="136" height="28" rx="9" fill="url(#p3)"/><rect x="292" y="28" width="136" height="10" fill="url(#p3)"/>
+          <text x="360" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Broken P2P</text>
+          <text x="300" y="54" font-size="7.5" fill="#512E5F" font-weight="700">🎮</text><text x="312" y="54" font-size="7.5" fill="#555">Must use relay servers</text>
+          <line x1="300" y1="84" x2="418" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="300" y="98" font-size="7.5" fill="#512E5F" font-weight="700">📞</text><text x="312" y="98" font-size="7.5" fill="#555">SIP/RTP fails w/o STUN</text>
+
+          <rect x="436" y="10" width="136" height="108" rx="9" fill="url(#p4)" opacity="0.1" stroke="#2980B9" stroke-width="1.2"/>
+          <rect x="436" y="10" width="136" height="28" rx="9" fill="url(#p4)"/><rect x="436" y="28" width="136" height="10" fill="url(#p4)"/>
+          <text x="504" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Session Timeout</text>
+          <text x="444" y="54" font-size="7.5" fill="#1A5276" font-weight="700">🎮</text><text x="456" y="54" font-size="7.5" fill="#555">Disconnects mid-game</text>
+          <line x1="444" y1="84" x2="562" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="444" y="98" font-size="7.5" fill="#1A5276" font-weight="700">📞</text><text x="456" y="98" font-size="7.5" fill="#555">Calls drop after idle</text>
+
+          <rect x="580" y="10" width="156" height="108" rx="9" fill="url(#p5)" opacity="0.1" stroke="#16A085" stroke-width="1.2"/>
+          <rect x="580" y="10" width="156" height="28" rx="9" fill="url(#p5)"/><rect x="580" y="28" width="156" height="10" fill="url(#p5)"/>
+          <text x="658" y="29" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ALG Conflicts</text>
+          <text x="588" y="54" font-size="7.5" fill="#0E6655" font-weight="700">🎮</text><text x="600" y="54" font-size="7.5" fill="#555">NAT ALG corrupts packets</text>
+          <line x1="588" y1="84" x2="726" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="588" y="98" font-size="7.5" fill="#0E6655" font-weight="700">📞</text><text x="600" y="98" font-size="7.5" fill="#555">SIP ALG breaks calls</text>
+        </g>
+      </svg>
+    </div>
+    <table class="nice-table">
+      <thead><tr><th>Problem</th><th>🎮 Gaming Impact</th><th>📞 VoIP Impact</th></tr></thead>
+      <tbody>
+        <tr><td>Port Blocking</td><td>Cannot host P2P sessions; other players cannot connect</td><td>Incoming calls blocked or dropped</td></tr>
+        <tr><td>High Latency</td><td>Every packet translated → delay and lag spikes</td><td>Audio jitter, poor call quality</td></tr>
+        <tr><td>Broken P2P</td><td>Direct connections fail; must use slow relay servers</td><td>SIP/RTP fails without STUN/TURN</td></tr>
+        <tr><td>Session Timeout</td><td>NAT entries expire → disconnects mid-game</td><td>Calls drop after idle period</td></tr>
+        <tr><td>ALG Conflicts</td><td>NAT ALG misinterprets game packets</td><td>SIP ALG rewrites headers incorrectly</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ Q4 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q4</div>
+    <div class="q-title-wrap"><div class="q-title">Shortening an IPv6 Address — Demonstration</div></div></div>
+  <div class="answer">
+    <p><strong>Rule 1:</strong> Remove leading zeros from each group. &nbsp;<strong>Rule 2:</strong> Replace longest consecutive all-zero groups with <code>::</code> — only once.</p>
+    <div class="diagram-box">
+      <div class="diagram-label">IPv6 Compression — Step by Step</div>
+      <svg viewBox="0 0 740 195" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <g font-family="JetBrains Mono,monospace">
+          <rect x="6" y="8" width="100" height="32" rx="5" fill="#0D1B2A"/>
+          <text x="56" y="29" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#FFE082">ORIGINAL</text>
+          <rect x="114" y="8" width="68" height="32" rx="5" fill="#fff0ee" stroke="#E74C3C" stroke-width="1.5"/><text x="148" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#C0392B">2001</text>
+          <rect x="188" y="8" width="68" height="32" rx="5" fill="#fff0ee" stroke="#E74C3C" stroke-width="1.5"/><text x="222" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#C0392B">0DB8</text>
+          <rect x="262" y="8" width="68" height="32" rx="5" fill="#FFF3CD" stroke="#F39C12" stroke-width="2"/><text x="296" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#D35400">0000</text>
+          <rect x="336" y="8" width="68" height="32" rx="5" fill="#FFF3CD" stroke="#F39C12" stroke-width="2"/><text x="370" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#D35400">0000</text>
+          <rect x="410" y="8" width="68" height="32" rx="5" fill="#FFF3CD" stroke="#F39C12" stroke-width="2"/><text x="444" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#D35400">0000</text>
+          <rect x="484" y="8" width="68" height="32" rx="5" fill="#FFF3CD" stroke="#F39C12" stroke-width="2"/><text x="518" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#D35400">0000</text>
+          <rect x="558" y="8" width="68" height="32" rx="5" fill="#fff0ee" stroke="#E74C3C" stroke-width="1.5"/><text x="592" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">1428</text>
+          <rect x="632" y="8" width="100" height="32" rx="5" fill="#fff0ee" stroke="#E74C3C" stroke-width="1.5"/><text x="682" y="29" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">57AB</text>
+        </g>
+        <text x="380" y="58" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9.5" font-weight="700" fill="#2C3E50">▼  Step 1: Remove leading zeros from each group</text>
+        <g font-family="JetBrains Mono,monospace">
+          <rect x="6" y="66" width="100" height="32" rx="5" fill="#5D6D7E"/>
+          <text x="56" y="87" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#fff">STEP 1</text>
+          <rect x="114" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="148" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">2001</text>
+          <rect x="188" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="222" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">DB8</text>
+          <rect x="262" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="296" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#aaa">0</text>
+          <rect x="336" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="370" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#aaa">0</text>
+          <rect x="410" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="444" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#aaa">0</text>
+          <rect x="484" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="518" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#aaa">0</text>
+          <rect x="558" y="66" width="68" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="592" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">1428</text>
+          <rect x="632" y="66" width="100" height="32" rx="5" fill="#eef2ff" stroke="#8E44AD" stroke-width="1.5"/><text x="682" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3E50">57AB</text>
+        </g>
+        <rect x="258" y="100" width="298" height="7" rx="3" fill="#F39C12" opacity="0.45"/>
+        <text x="407" y="115" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#D35400">4 consecutive zero groups → replace with "::"</text>
+        <text x="380" y="132" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9.5" font-weight="700" fill="#2C3E50">▼  Step 2: Replace longest zero run with "::"</text>
+        <rect x="6" y="144" width="730" height="44" rx="10" fill="#E8FAF0" stroke="#1ABC9C" stroke-width="2"/>
+        <rect x="6" y="144" width="106" height="44" rx="10" fill="#1ABC9C"/>
+        <rect x="96" y="144" width="16" height="44" fill="#1ABC9C"/>
+        <text x="56" y="171" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="800" fill="#fff">FINAL</text>
+        <text x="425" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#1A6B35">2001:DB8::1428:57AB</text>
+      </svg>
+    </div>
+    <div class="note-box">📌 <strong>Note:</strong> <code>::</code> can only be used <strong>once</strong> per address. Address went from <strong>39 characters → 18 characters</strong>!</div>
+  </div>
+</div>
+
+<!-- ════════════════ Q5 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q5</div>
+    <div class="q-title-wrap"><div class="q-title">Complete NAT Network Diagram &amp; Working</div></div></div>
+  <div class="answer">
+    <div class="diagram-box">
+      <div class="diagram-label">Full NAT Architecture — All Zones</div>
+      <svg viewBox="0 0 760 305" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="rBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1A252F"/><stop offset="100%" style="stop-color:#2C3E50"/></linearGradient>
+          <marker id="mR5" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#C0392B"/></marker>
+          <marker id="mB5" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#2980B9"/></marker>
+          <marker id="mG5" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#1ABC9C"/></marker>
+          <marker id="mY5" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><polygon points="0,0 9,4.5 0,9" fill="#F39C12"/></marker>
+          <filter id="sh5"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.16)"/></filter>
+        </defs>
+        <text x="100" y="16" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#1B4F72" letter-spacing="2">PRIVATE ZONE</text>
+        <text x="368" y="16" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#922B21" letter-spacing="2">NAT GATEWAY</text>
+        <text x="556" y="16" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#1A5276" letter-spacing="2">PUBLIC INTERNET</text>
+        <text x="694" y="16" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#1E8449" letter-spacing="2">SERVER</text>
+        <rect x="6" y="22" width="192" height="280" rx="12" fill="#EBF5FB" stroke="#5DADE2" stroke-width="1.5" stroke-dasharray="7,4"/>
+        <rect x="30" y="32" width="144" height="30" rx="8" fill="url(#navyG)" filter="url(#sh5)"/>
+        <text x="102" y="51" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="700" fill="#fff">⇄  SWITCH</text>
+        <g font-family="JetBrains Mono,monospace" font-size="8">
+          <rect x="14" y="76" width="82" height="28" rx="5" fill="#fff" stroke="#85C1E9" stroke-width="1.2"/>
+          <text x="55" y="91" text-anchor="middle" fill="#1B2631" font-weight="700" font-family="Montserrat,sans-serif" font-size="7.5">🖥 PC 1</text><text x="55" y="101" text-anchor="middle" fill="#C0392B">192.168.1.1</text>
+          <rect x="106" y="76" width="84" height="28" rx="5" fill="#fff" stroke="#85C1E9" stroke-width="1.2"/>
+          <text x="148" y="91" text-anchor="middle" fill="#1B2631" font-weight="700" font-family="Montserrat,sans-serif" font-size="7.5">🖥 PC 2</text><text x="148" y="101" text-anchor="middle" fill="#C0392B">192.168.1.2</text>
+          <rect x="14" y="114" width="82" height="28" rx="5" fill="#fff" stroke="#85C1E9" stroke-width="1.2"/>
+          <text x="55" y="129" text-anchor="middle" fill="#1B2631" font-weight="700" font-family="Montserrat,sans-serif" font-size="7.5">🖥 PC 3</text><text x="55" y="139" text-anchor="middle" fill="#C0392B">192.168.1.3</text>
+          <rect x="106" y="114" width="84" height="28" rx="5" fill="#fff" stroke="#85C1E9" stroke-width="1.2"/>
+          <text x="148" y="129" text-anchor="middle" fill="#1B2631" font-weight="700" font-family="Montserrat,sans-serif" font-size="7.5">🖥 PC 4</text><text x="148" y="139" text-anchor="middle" fill="#C0392B">192.168.1.4</text>
+          <text x="102" y="160" text-anchor="middle" fill="#888" font-size="11">· · · 50 PCs · · ·</text>
+          <rect x="34" y="170" width="136" height="28" rx="5" fill="#fff" stroke="#85C1E9" stroke-width="1.2"/>
+          <text x="102" y="185" text-anchor="middle" fill="#1B2631" font-weight="700" font-family="Montserrat,sans-serif" font-size="7.5">🖥 PC 50</text><text x="102" y="195" text-anchor="middle" fill="#C0392B">192.168.1.50</text>
+        </g>
+        <rect x="12" y="210" width="178" height="86" rx="8" fill="#FEFBD8" stroke="#D4A017" stroke-width="1.5"/>
+        <text x="101" y="225" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="800" fill="#7D6608" letter-spacing="1">NAT TABLE</text>
+        <line x1="12" y1="230" x2="190" y2="230" stroke="#F0C040" stroke-width="1"/>
+        <text x="18" y="244" font-family="JetBrains Mono,monospace" font-size="7" fill="#E74C3C">192.168.1.1:1234 → 203.0.113.038:5001</text>
+        <text x="18" y="256" font-family="JetBrains Mono,monospace" font-size="7" fill="#27AE60">192.168.1.2:4444 → 203.0.113.038:5002</text>
+        <text x="18" y="268" font-family="JetBrains Mono,monospace" font-size="7" fill="#2980B9">192.168.1.3:8080 → 203.0.113.038:5003</text>
+        <text x="18" y="287" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">... port :5050 (for PC50)</text>
+        <line x1="60" y1="62" x2="55" y2="76" stroke="#5DADE2" stroke-width="1.2"/>
+        <line x1="102" y1="62" x2="148" y2="76" stroke="#5DADE2" stroke-width="1.2"/>
+        <line x1="72" y1="62" x2="55" y2="114" stroke="#5DADE2" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="130" y1="62" x2="148" y2="114" stroke="#5DADE2" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="200" y1="148" x2="286" y2="148" stroke="#C0392B" stroke-width="2.8" marker-end="url(#mR5)"/>
+        <rect x="202" y="130" width="82" height="14" rx="3" fill="#C0392B"/>
+        <text x="243" y="141" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#fff">OUTBOUND</text>
+        <text x="243" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">src: 192.168.1.1</text>
+        <rect x="290" y="58" width="156" height="192" rx="14" fill="url(#rBg)" filter="url(#sh5)"/>
+        <rect x="290" y="58" width="156" height="34" rx="14" fill="url(#crimG)"/>
+        <rect x="290" y="78" width="156" height="14" fill="url(#crimG)"/>
+        <text x="368" y="81" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="800" fill="#fff">NAT ROUTER</text>
+        <text x="368" y="112" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#90A4AE" letter-spacing="1">INSIDE (LAN)</text>
+        <rect x="308" y="118" width="120" height="20" rx="4" fill="rgba(255,255,255,0.07)"/>
+        <text x="368" y="132" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#FFE082">192.168.1.254</text>
+        <line x1="308" y1="144" x2="428" y2="144" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="368" y="162" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#90A4AE" letter-spacing="1">OUTSIDE (WAN)</text>
+        <rect x="308" y="168" width="120" height="20" rx="4" fill="rgba(255,255,255,0.07)"/>
+        <text x="368" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#A8E6CF">203.0.113.038</text>
+        <line x1="308" y1="194" x2="428" y2="194" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="368" y="210" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">Rewrites IP + port</text>
+        <text x="368" y="222" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">Maintains NAT table</text>
+        <text x="368" y="234" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">Forwards replies to PCs</text>
+        <line x1="448" y1="148" x2="500" y2="148" stroke="#2980B9" stroke-width="2.8" marker-end="url(#mB5)"/>
+        <rect x="450" y="130" width="46" height="14" rx="3" fill="#2980B9"/>
+        <text x="473" y="141" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#fff">NAT'd</text>
+        <ellipse cx="560" cy="125" rx="56" ry="34" fill="#1A5276" stroke="#2980B9" stroke-width="1.5" opacity="0.9"/>
+        <ellipse cx="594" cy="148" rx="44" ry="27" fill="#1A5276" stroke="#2980B9" stroke-width="1.5" opacity="0.9"/>
+        <ellipse cx="530" cy="150" rx="40" ry="23" fill="#1A5276" stroke="#2980B9" stroke-width="1.5" opacity="0.9"/>
+        <text x="560" y="146" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="800" fill="#fff">INTERNET</text>
+        <line x1="620" y1="148" x2="668" y2="148" stroke="#1ABC9C" stroke-width="2.8" marker-end="url(#mG5)"/>
+        <rect x="672" y="88" width="84" height="126" rx="12" fill="url(#tealG)" filter="url(#sh5)"/>
+        <text x="714" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">WEB</text>
+        <text x="714" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">SERVER</text>
+        <line x1="682" y1="144" x2="746" y2="144" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="714" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,0.9)">8.8.4.4</text>
+        <text x="714" y="172" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,0.9)">port 80</text>
+        <text x="714" y="186" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.6)">HTTP/HTTPS</text>
+        <path d="M714 214 Q714 276 560 280 Q448 284 368 272 Q298 262 200 265 Q148 268 102 260" stroke="#F39C12" stroke-width="2" fill="none" stroke-dasharray="9,5" marker-end="url(#mY5)"/>
+        <text x="440" y="296" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#D35400">↩ Reply → Router checks NAT table → forwards to correct PC</text>
+      </svg>
+    </div>
+    <ul class="bullets">
+      <li>All 50 PCs connect via switch to NAT router (private LAN 192.168.1.0/24).</li>
+      <li>Outgoing packets: router replaces private IP with public IP 203.0.113.038 + unique port, logs in NAT table.</li>
+      <li>Web server sees only the public IP and replies to port number.</li>
+      <li>Router matches port in table and delivers reply to the correct PC. All 50 share one IP simultaneously.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     PART 2 DIVIDER
+════════════════════════════════════════════ -->
+<div style="background:linear-gradient(135deg,#0D1B2A,#1B2E45);border-radius:10px;padding:18px 24px;margin:32px 0;display:flex;align-items:center;gap:16px;">
+  <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Assignment Part II</div>
+  <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(212,160,23,0.5),transparent);"></div>
+  <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;">DSL · PPPoE · PPP · Frame Relay · DLCI</div>
+</div>
+
+<!-- ════════════════ Q6 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q6</div>
+    <div class="q-title-wrap"><div class="q-title">DSL &amp; PPPoE Internet Connection — Process Explained</div></div></div>
+  <div class="answer">
+    <p>When a user connects to the internet via <strong>DSL (Digital Subscriber Line)</strong>, data travels over the existing telephone copper wire. <strong>PPPoE (Point-to-Point Protocol over Ethernet)</strong> is layered on top to provide authentication and session management.</p>
+    <div class="diagram-box">
+      <div class="diagram-label">DSL + PPPoE Connection Architecture</div>
+      <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="dslG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2C3E50"/><stop offset="100%" style="stop-color:#34495E"/></linearGradient>
+          <linearGradient id="modemG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#8E44AD"/><stop offset="100%" style="stop-color:#9B59B6"/></linearGradient>
+          <linearGradient id="ispG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="netG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1ABC9C"/><stop offset="100%" style="stop-color:#2ECC71"/></linearGradient>
+          <marker id="mDSL" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#8E44AD"/></marker>
+          <marker id="mISP" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#2980B9"/></marker>
+          <marker id="mNET" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#1ABC9C"/></marker>
+          <filter id="sh6"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.15)"/></filter>
+        </defs>
+
+        <!-- USER PC -->
+        <rect x="6" y="68" width="108" height="84" rx="10" fill="url(#dslG)" filter="url(#sh6)"/>
+        <text x="60" y="96" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">USER PC</text>
+        <line x1="20" y1="108" x2="94" y2="108" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="60" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#A8D8EA">PPPoE Client</text>
+        <text x="60" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#A8D8EA">Ethernet NIC</text>
+        <text x="60" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">192.168.1.10</text>
+
+        <!-- Arrow 1: Ethernet to Modem -->
+        <line x1="114" y1="110" x2="158" y2="110" stroke="#8E44AD" stroke-width="2.2" marker-end="url(#mDSL)"/>
+        <text x="136" y="103" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#8E44AD">Ethernet</text>
+        <text x="136" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">PPPoE frames</text>
+
+        <!-- DSL MODEM -->
+        <rect x="162" y="56" width="120" height="108" rx="10" fill="url(#modemG)" filter="url(#sh6)"/>
+        <text x="222" y="82" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">DSL MODEM</text>
+        <line x1="176" y1="90" x2="268" y2="90" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="222" y="106" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Converts Ethernet</text>
+        <text x="222" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">↔ DSL signal</text>
+        <line x1="176" y1="128" x2="268" y2="128" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="222" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">ATM / ADSL</text>
+        <text x="222" y="155" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.6)">PPPoE session active</text>
+
+        <!-- Telephone wire (wavy) -->
+        <path d="M282 110 Q300 100 318 110 Q336 120 354 110 Q372 100 390 110 Q408 120 426 110" stroke="#8E44AD" stroke-width="2.2" fill="none"/>
+        <text x="354" y="96" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#8E44AD">Telephone Copper Wire (DSL)</text>
+        <text x="354" y="128" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">Up to 100 Mbps</text>
+
+        <!-- DSLAM (ISP side) -->
+        <rect x="430" y="56" width="120" height="108" rx="10" fill="url(#ispG)" filter="url(#sh6)"/>
+        <text x="490" y="80" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9.5" font-weight="800" fill="#fff">DSLAM</text>
+        <text x="490" y="95" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.7)">(ISP Equipment)</text>
+        <line x1="444" y1="104" x2="536" y2="104" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="490" y="118" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Aggregates DSL</text>
+        <text x="490" y="130" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">connections from</text>
+        <text x="490" y="142" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">many subscribers</text>
+        <text x="490" y="155" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#FFE082">PPPoE server here</text>
+
+        <!-- Arrow ISP to Internet -->
+        <line x1="550" y1="110" x2="598" y2="110" stroke="#1ABC9C" stroke-width="2.2" marker-end="url(#mNET)"/>
+        <text x="574" y="103" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#1ABC9C">Backhaul</text>
+
+        <!-- INTERNET -->
+        <ellipse cx="656" cy="96" rx="46" ry="27" fill="#154360" stroke="#2980B9" stroke-width="1.5"/>
+        <ellipse cx="682" cy="112" rx="36" ry="21" fill="#154360" stroke="#2980B9" stroke-width="1.5"/>
+        <ellipse cx="632" cy="114" rx="34" ry="20" fill="#154360" stroke="#2980B9" stroke-width="1.5"/>
+        <text x="657" y="110" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">INTERNET</text>
+
+        <!-- PPPoE steps at bottom -->
+        <rect x="6" y="178" width="748" height="36" rx="8" fill="#F7F4F0" stroke="#ddd" stroke-width="1"/>
+        <text x="380" y="192" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#C0392B" letter-spacing="1">PPPoE HANDSHAKE STEPS:</text>
+        <text x="380" y="207" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="#333">PADI (Discovery) → PADO (Offer) → PADR (Request) → PADS (Confirm) → LCP (Config) → CHAP/PAP (Auth) → NCP (IP Assigned) → DATA</text>
+      </svg>
+    </div>
+
+    <ol class="steps">
+      <li><div class="step-num">1</div><span><strong>DSL signal</strong> – The PC sends data through the Ethernet port to the DSL modem.</span></li>
+      <li><div class="step-num">2</div><span><strong>Modem conversion</strong> – DSL modem converts Ethernet frames to DSL signal and sends them over the copper telephone line.</span></li>
+      <li><div class="step-num">3</div><span><strong>DSLAM at ISP</strong> – The ISP's DSLAM aggregates all DSL connections and initiates a PPPoE session.</span></li>
+      <li><div class="step-num">4</div><span><strong>PPPoE Discovery</strong> – PC broadcasts a PADI (PPPoE Active Discovery Initiation) to find the ISP's PPPoE server.</span></li>
+      <li><div class="step-num">5</div><span><strong>Session established</strong> – ISP replies with PADO → client sends PADR → ISP confirms with PADS. A session ID is assigned.</span></li>
+      <li><div class="step-num">6</div><span><strong>Authentication</strong> – LCP negotiates link parameters. CHAP or PAP verifies the user's credentials (username + password).</span></li>
+      <li><div class="step-num">7</div><span><strong>IP assignment</strong> – NCP (Network Control Protocol) assigns a public IP address to the user's connection.</span></li>
+      <li><div class="step-num">8</div><span><strong>Data transfer</strong> – All user data is now encapsulated in PPPoE frames and sent securely to the internet.</span></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════════ Q7 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q7</div>
+    <div class="q-title-wrap"><div class="q-title">PPP Connection Between Two Routers — Design &amp; Steps</div></div></div>
+  <div class="answer">
+    <p><strong>PPP (Point-to-Point Protocol)</strong> is a Layer 2 data link protocol used to establish a direct connection between two routers over a serial or leased line. It includes authentication, error detection, and compression.</p>
+    <div class="diagram-box">
+      <div class="diagram-label">PPP Connection — Router to Router</div>
+      <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="r1G" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="r2G" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#27AE60"/><stop offset="100%" style="stop-color:#2ECC71"/></linearGradient>
+          <linearGradient id="serialG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#F39C12"/><stop offset="100%" style="stop-color:#D35400"/></linearGradient>
+          <marker id="mPPP" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#2980B9"/></marker>
+          <marker id="mPPP2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#8E44AD"/></marker>
+          <filter id="sh7"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.15)"/></filter>
+        </defs>
+
+        <!-- ROUTER A -->
+        <rect x="8" y="40" width="160" height="150" rx="12" fill="url(#r1G)" filter="url(#sh7)"/>
+        <text x="88" y="70" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="800" fill="#fff">ROUTER A</text>
+        <line x1="24" y1="78" x2="152" y2="78" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="88" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FFE082">Serial 0/0</text>
+        <text x="88" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,0.8)">10.0.0.1/30</text>
+        <line x1="24" y1="118" x2="152" y2="118" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="88" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">LAN: 192.168.1.0/24</text>
+        <text x="88" y="148" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">CHAP/PAP Auth</text>
+        <text x="88" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#A8E6CF">PPP Enabled</text>
+        <text x="88" y="175" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.55)">hostname: RouterA</text>
+
+        <!-- Label: LAN A -->
+        <rect x="8" y="202" width="80" height="20" rx="5" fill="rgba(192,57,43,0.15)" stroke="#C0392B" stroke-width="1"/>
+        <text x="48" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#C0392B">LAN A PCs</text>
+        <rect x="96" y="202" width="72" height="20" rx="5" fill="rgba(192,57,43,0.1)" stroke="#C0392B" stroke-width="1"/>
+        <text x="132" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#C0392B">192.168.1.x</text>
+
+        <!-- PPP SERIAL LINK middle -->
+        <rect x="228" y="88" width="304" height="84" rx="10" fill="url(#serialG)" opacity="0.12" stroke="#F39C12" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <text x="380" y="116" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#D35400">PPP SERIAL LINK</text>
+        <text x="380" y="133" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#555">Leased Line / WAN</text>
+        <text x="380" y="148" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="#7D6608">LCP ↔ Auth (CHAP/PAP) ↔ NCP</text>
+        <text x="380" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#888">10.0.0.0/30 point-to-point</text>
+
+        <!-- PPP data arrows -->
+        <line x1="170" y1="118" x2="226" y2="118" stroke="#2980B9" stroke-width="2" marker-end="url(#mPPP)"/>
+        <line x1="534" y1="128" x2="590" y2="128" stroke="#8E44AD" stroke-width="2" marker-end="url(#mPPP2)"/>
+        <line x1="226" y1="138" x2="170" y2="138" stroke="#8E44AD" stroke-width="2" marker-end="url(#mPPP2)"/>
+        <line x1="590" y1="108" x2="534" y2="108" stroke="#2980B9" stroke-width="2" marker-end="url(#mPPP)"/>
+
+        <!-- ROUTER B -->
+        <rect x="592" y="40" width="160" height="150" rx="12" fill="url(#r2G)" filter="url(#sh7)"/>
+        <text x="672" y="70" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="800" fill="#fff">ROUTER B</text>
+        <line x1="608" y1="78" x2="736" y2="78" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <text x="672" y="95" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FFE082">Serial 0/0</text>
+        <text x="672" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(255,255,255,0.8)">10.0.0.2/30</text>
+        <line x1="608" y1="118" x2="736" y2="118" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="672" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">LAN: 192.168.2.0/24</text>
+        <text x="672" y="148" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">CHAP/PAP Auth</text>
+        <text x="672" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#A8E6CF">PPP Enabled</text>
+        <text x="672" y="175" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.55)">hostname: RouterB</text>
+
+        <rect x="592" y="202" width="80" height="20" rx="5" fill="rgba(39,174,96,0.15)" stroke="#27AE60" stroke-width="1"/>
+        <text x="632" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#27AE60">LAN B PCs</text>
+        <rect x="680" y="202" width="72" height="20" rx="5" fill="rgba(39,174,96,0.1)" stroke="#27AE60" stroke-width="1"/>
+        <text x="716" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#27AE60">192.168.2.x</text>
+
+        <!-- PPP phase steps below -->
+        <g font-family="Montserrat,sans-serif" font-size="7.5">
+          <text x="380" y="12" text-anchor="middle" font-weight="700" fill="#2C3E50">PPP PHASES:  </text>
+          <text x="44" y="12" text-anchor="middle" fill="#C0392B" font-weight="700">① Dead</text>
+          <text x="138" y="12" text-anchor="middle" fill="#8E44AD" font-weight="700">② Establish</text>
+          <text x="232" y="12" text-anchor="middle" fill="#2980B9" font-weight="700">③ Authenticate</text>
+          <text x="380" y="12" text-anchor="middle" fill="#D35400" font-weight="700">④ Network</text>
+          <text x="528" y="12" text-anchor="middle" fill="#27AE60" font-weight="700">⑤ Open</text>
+          <text x="622" y="12" text-anchor="middle" fill="#7D6608" font-weight="700">⑥ Terminate</text>
+        </g>
+      </svg>
+    </div>
+
+    <ol class="steps">
+      <li><div class="step-num">1</div><span><strong>Dead Phase</strong> – No active link; router waits for a physical connection on the serial interface.</span></li>
+      <li><div class="step-num">2</div><span><strong>Establish Phase (LCP)</strong> – Link Control Protocol negotiates parameters: MRU, compression, authentication type (CHAP or PAP).</span></li>
+      <li><div class="step-num">3</div><span><strong>Authentication Phase</strong> – <em>CHAP</em> (Challenge Handshake) or <em>PAP</em> (Password Auth) verifies each router's identity. CHAP is more secure.</span></li>
+      <li><div class="step-num">4</div><span><strong>Network Phase (NCP)</strong> – Network Control Protocol configures Layer 3. IPCP assigns and negotiates IP addresses (10.0.0.1 and 10.0.0.2).</span></li>
+      <li><div class="step-num">5</div><span><strong>Open Phase</strong> – PPP link is fully established. Data (IP packets) flows between Router A and Router B across the serial link.</span></li>
+      <li><div class="step-num">6</div><span><strong>Terminate Phase</strong> – Either router sends an LCP Terminate-Request to gracefully close the PPP session.</span></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ════════════════ Q8 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q8</div>
+    <div class="q-title-wrap"><div class="q-title">Frame Relay — Virtual Circuits Across Multiple Branches</div></div></div>
+  <div class="answer">
+    <p><strong>Frame Relay</strong> is a packet-switched WAN protocol that uses <strong>virtual circuits (VCs)</strong> to connect multiple branch offices through a shared network cloud. Each branch gets its own logical path — no dedicated physical wires needed.</p>
+    <div class="diagram-box">
+      <div class="diagram-label">Frame Relay — Hub &amp; Spoke with Virtual Circuits</div>
+      <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="hqG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="brG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="frCloudG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1A252F"/><stop offset="100%" style="stop-color:#2C3E50"/></linearGradient>
+          <filter id="sh8"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.16)"/></filter>
+        </defs>
+
+        <!-- HQ (center-left) -->
+        <rect x="6" y="98" width="126" height="84" rx="10" fill="url(#hqG)" filter="url(#sh8)"/>
+        <text x="69" y="126" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">HQ / HUB</text>
+        <line x1="20" y1="134" x2="118" y2="134" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="69" y="149" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 102 → B1</text>
+        <text x="69" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 103 → B2</text>
+        <text x="69" y="175" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 104 → B3</text>
+
+        <!-- Frame Relay Cloud (center) -->
+        <ellipse cx="378" cy="100" rx="68" ry="42" fill="#1A252F" stroke="#5DADE2" stroke-width="1.5" opacity="0.95"/>
+        <ellipse cx="420" cy="128" rx="56" ry="36" fill="#1A252F" stroke="#5DADE2" stroke-width="1.5" opacity="0.95"/>
+        <ellipse cx="338" cy="130" rx="52" ry="32" fill="#1A252F" stroke="#5DADE2" stroke-width="1.5" opacity="0.95"/>
+        <text x="378" y="114" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">FRAME</text>
+        <text x="378" y="130" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">RELAY</text>
+        <text x="378" y="144" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="rgba(255,255,255,0.5)">Cloud Network</text>
+        <!-- VC lines inside cloud (subtle) -->
+        <line x1="340" y1="108" x2="414" y2="118" stroke="#5DADE2" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+        <line x1="345" y1="126" x2="412" y2="114" stroke="#F39C12" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+        <line x1="350" y1="138" x2="408" y2="128" stroke="#1ABC9C" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.4"/>
+
+        <!-- Virtual circuit lines HQ → Cloud -->
+        <line x1="132" y1="128" x2="310" y2="105" stroke="#E74C3C" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <line x1="132" y1="140" x2="306" y2="130" stroke="#F39C12" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <line x1="132" y1="152" x2="308" y2="148" stroke="#1ABC9C" stroke-width="1.8" stroke-dasharray="8,4"/>
+
+        <!-- Branch 1 -->
+        <rect x="544" y="16" width="120" height="72" rx="10" fill="url(#brG)" filter="url(#sh8)"/>
+        <text x="604" y="42" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">BRANCH 1</text>
+        <line x1="558" y1="52" x2="650" y2="52" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="604" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 201</text>
+        <text x="604" y="79" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">VC to HQ</text>
+        <line x1="448" y1="100" x2="542" y2="52" stroke="#E74C3C" stroke-width="1.8" stroke-dasharray="8,4"/>
+
+        <!-- Branch 2 -->
+        <rect x="544" y="114" width="120" height="72" rx="10" fill="url(#brG)" filter="url(#sh8)"/>
+        <text x="604" y="140" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">BRANCH 2</text>
+        <line x1="558" y1="150" x2="650" y2="150" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="604" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 301</text>
+        <text x="604" y="177" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">VC to HQ</text>
+        <line x1="466" y1="128" x2="542" y2="150" stroke="#F39C12" stroke-width="1.8" stroke-dasharray="8,4"/>
+
+        <!-- Branch 3 -->
+        <rect x="544" y="210" width="120" height="72" rx="10" fill="url(#brG)" filter="url(#sh8)"/>
+        <text x="604" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="800" fill="#fff">BRANCH 3</text>
+        <line x1="558" y1="246" x2="650" y2="246" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="604" y="260" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#FFE082">DLCI 401</text>
+        <text x="604" y="273" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">VC to HQ</text>
+        <line x1="448" y1="148" x2="542" y2="232" stroke="#1ABC9C" stroke-width="1.8" stroke-dasharray="8,4"/>
+
+        <!-- Legend -->
+        <line x1="12" y1="196" x2="50" y2="196" stroke="#E74C3C" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <text x="56" y="200" font-family="Montserrat,sans-serif" font-size="8" fill="#333">VC to Branch 1 (DLCI 102)</text>
+        <line x1="12" y1="212" x2="50" y2="212" stroke="#F39C12" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <text x="56" y="216" font-family="Montserrat,sans-serif" font-size="8" fill="#333">VC to Branch 2 (DLCI 103)</text>
+        <line x1="12" y1="228" x2="50" y2="228" stroke="#1ABC9C" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <text x="56" y="232" font-family="Montserrat,sans-serif" font-size="8" fill="#333">VC to Branch 3 (DLCI 104)</text>
+      </svg>
+    </div>
+
+    <p><strong>How Virtual Circuits Work:</strong></p>
+    <ul class="bullets">
+      <li><strong>PVC (Permanent Virtual Circuit)</strong> – A pre-configured, always-on logical path between two points. Used by companies for reliable branch connectivity.</li>
+      <li><strong>SVC (Switched Virtual Circuit)</strong> – Set up on demand and torn down after the session ends, like a phone call.</li>
+      <li>Each VC is identified by a <strong>DLCI (Data Link Connection Identifier)</strong> — a locally significant number used by the router to forward frames.</li>
+      <li>The Frame Relay cloud switches frames based on DLCI numbers, routing them from HQ to the correct branch and back without dedicated physical cables.</li>
+      <li>Multiple VCs can share the same physical access line — this is the power of packet switching over circuit switching.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ Q9 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q9</div>
+    <div class="q-title-wrap"><div class="q-title">PPP Communication Issues &amp; Solutions</div></div></div>
+  <div class="answer">
+    <div class="diagram-box">
+      <div class="diagram-label">PPP Issues — Problem vs Solution Cards</div>
+      <svg viewBox="0 0 760 148" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="iss1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="iss2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#E67E22"/><stop offset="100%" style="stop-color:#F39C12"/></linearGradient>
+          <linearGradient id="iss3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#8E44AD"/><stop offset="100%" style="stop-color:#9B59B6"/></linearGradient>
+          <linearGradient id="iss4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="iss5" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#16A085"/><stop offset="100%" style="stop-color:#1ABC9C"/></linearGradient>
+        </defs>
+        <g font-family="Montserrat,sans-serif">
+          <!-- Card 1 -->
+          <rect x="4" y="8" width="144" height="136" rx="9" fill="url(#iss1)" opacity="0.08" stroke="#C0392B" stroke-width="1.2"/>
+          <rect x="4" y="8" width="144" height="28" rx="9" fill="url(#iss1)"/><rect x="4" y="26" width="144" height="10" fill="url(#iss1)"/>
+          <text x="76" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Auth Failure</text>
+          <text x="12" y="52" font-size="8" fill="#7B241C" font-weight="700">⚠ Problem:</text>
+          <text x="12" y="64" font-size="7.5" fill="#555">CHAP/PAP mismatch</text>
+          <text x="12" y="76" font-size="7.5" fill="#555">Wrong password/username</text>
+          <line x1="12" y1="84" x2="138" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="12" y="98" font-size="8" fill="#27AE60" font-weight="700">✔ Solution:</text>
+          <text x="12" y="110" font-size="7.5" fill="#555">Verify credentials on</text>
+          <text x="12" y="122" font-size="7.5" fill="#555">both routers, use CHAP</text>
+          <text x="12" y="134" font-size="7.5" fill="#555">instead of PAP</text>
+
+          <!-- Card 2 -->
+          <rect x="156" y="8" width="144" height="136" rx="9" fill="url(#iss2)" opacity="0.08" stroke="#E67E22" stroke-width="1.2"/>
+          <rect x="156" y="8" width="144" height="28" rx="9" fill="url(#iss2)"/><rect x="156" y="26" width="144" height="10" fill="url(#iss2)"/>
+          <text x="228" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">LCP Negotiation Fail</text>
+          <text x="164" y="52" font-size="8" fill="#784212" font-weight="700">⚠ Problem:</text>
+          <text x="164" y="64" font-size="7.5" fill="#555">MRU mismatch or</text>
+          <text x="164" y="76" font-size="7.5" fill="#555">incompatible options</text>
+          <line x1="164" y1="84" x2="290" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="164" y="98" font-size="8" fill="#27AE60" font-weight="700">✔ Solution:</text>
+          <text x="164" y="110" font-size="7.5" fill="#555">Match MRU values on</text>
+          <text x="164" y="122" font-size="7.5" fill="#555">both ends; check PPP</text>
+          <text x="164" y="134" font-size="7.5" fill="#555">config compatibility</text>
+
+          <!-- Card 3 -->
+          <rect x="308" y="8" width="144" height="136" rx="9" fill="url(#iss3)" opacity="0.08" stroke="#8E44AD" stroke-width="1.2"/>
+          <rect x="308" y="8" width="144" height="28" rx="9" fill="url(#iss3)"/><rect x="308" y="26" width="144" height="10" fill="url(#iss3)"/>
+          <text x="380" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Link Drops / Flapping</text>
+          <text x="316" y="52" font-size="8" fill="#512E5F" font-weight="700">⚠ Problem:</text>
+          <text x="316" y="64" font-size="7.5" fill="#555">Unstable physical link</text>
+          <text x="316" y="76" font-size="7.5" fill="#555">or keep-alive timeouts</text>
+          <line x1="316" y1="84" x2="442" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="316" y="98" font-size="8" fill="#27AE60" font-weight="700">✔ Solution:</text>
+          <text x="316" y="110" font-size="7.5" fill="#555">Check physical cable,</text>
+          <text x="316" y="122" font-size="7.5" fill="#555">adjust keepalive timers,</text>
+          <text x="316" y="134" font-size="7.5" fill="#555">use error correction</text>
+
+          <!-- Card 4 -->
+          <rect x="460" y="8" width="144" height="136" rx="9" fill="url(#iss4)" opacity="0.08" stroke="#2980B9" stroke-width="1.2"/>
+          <rect x="460" y="8" width="144" height="28" rx="9" fill="url(#iss4)"/><rect x="460" y="26" width="144" height="10" fill="url(#iss4)"/>
+          <text x="532" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">IP Assignment Fail</text>
+          <text x="468" y="52" font-size="8" fill="#1A5276" font-weight="700">⚠ Problem:</text>
+          <text x="468" y="64" font-size="7.5" fill="#555">NCP/IPCP fails to</text>
+          <text x="468" y="76" font-size="7.5" fill="#555">assign IP addresses</text>
+          <line x1="468" y1="84" x2="594" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="468" y="98" font-size="8" fill="#27AE60" font-weight="700">✔ Solution:</text>
+          <text x="468" y="110" font-size="7.5" fill="#555">Configure correct IP</text>
+          <text x="468" y="122" font-size="7.5" fill="#555">pool or static addresses</text>
+          <text x="468" y="134" font-size="7.5" fill="#555">on both interfaces</text>
+
+          <!-- Card 5 -->
+          <rect x="612" y="8" width="144" height="136" rx="9" fill="url(#iss5)" opacity="0.08" stroke="#16A085" stroke-width="1.2"/>
+          <rect x="612" y="8" width="144" height="28" rx="9" fill="url(#iss5)"/><rect x="612" y="26" width="144" height="10" fill="url(#iss5)"/>
+          <text x="684" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Multilink PPP Issues</text>
+          <text x="620" y="52" font-size="8" fill="#0E6655" font-weight="700">⚠ Problem:</text>
+          <text x="620" y="64" font-size="7.5" fill="#555">Packets out-of-order</text>
+          <text x="620" y="76" font-size="7.5" fill="#555">across multiple links</text>
+          <line x1="620" y1="84" x2="746" y2="84" stroke="#eee" stroke-width="1"/>
+          <text x="620" y="98" font-size="8" fill="#27AE60" font-weight="700">✔ Solution:</text>
+          <text x="620" y="110" font-size="7.5" fill="#555">Enable MLPPP with</text>
+          <text x="620" y="122" font-size="7.5" fill="#555">proper sequencing and</text>
+          <text x="620" y="134" font-size="7.5" fill="#555">interleaving options</text>
+        </g>
+      </svg>
+    </div>
+
+    <table class="nice-table">
+      <thead><tr><th>PPP Issue</th><th>Cause</th><th>Solution</th></tr></thead>
+      <tbody>
+        <tr><td>Auth Failure</td><td>CHAP/PAP credentials don't match on both routers</td><td>Verify username/password; prefer CHAP over PAP</td></tr>
+        <tr><td>LCP Failure</td><td>Incompatible MRU size or conflicting options</td><td>Match MRU values; review PPP config on both ends</td></tr>
+        <tr><td>Link Flapping</td><td>Unstable physical line or keep-alive timeout mismatch</td><td>Check cables, adjust keepalive intervals</td></tr>
+        <tr><td>IP Assignment Fail</td><td>NCP/IPCP misconfiguration</td><td>Configure static or pooled IPs correctly</td></tr>
+        <tr><td>Multilink Issues</td><td>Packets arriving out of order across multiple links</td><td>Enable MLPPP with sequencing and interleaving</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ Q10 ════════════════ -->
+<div class="q-block">
+  <div class="q-header"><div class="q-badge">Q10</div>
+    <div class="q-title-wrap"><div class="q-title">Frame Relay — DLCI and How Data Reaches the Correct Destination</div></div></div>
+  <div class="answer">
+    <p><strong>DLCI (Data Link Connection Identifier)</strong> is a locally significant number (10 bits, values 16–1007) used in Frame Relay to identify a virtual circuit on a specific physical link. It tells the router and Frame Relay switch <em>where to forward the frame</em>.</p>
+
+    <div class="diagram-box">
+      <div class="diagram-label">DLCI-Based Frame Relay Forwarding — Complete View</div>
+      <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+        <defs>
+          <linearGradient id="frSwG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1A252F"/><stop offset="100%" style="stop-color:#2C3E50"/></linearGradient>
+          <linearGradient id="hqRG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C0392B"/><stop offset="100%" style="stop-color:#E74C3C"/></linearGradient>
+          <linearGradient id="b1RG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2980B9"/><stop offset="100%" style="stop-color:#3498DB"/></linearGradient>
+          <linearGradient id="b2RG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#8E44AD"/><stop offset="100%" style="stop-color:#9B59B6"/></linearGradient>
+          <linearGradient id="b3RG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#16A085"/><stop offset="100%" style="stop-color:#1ABC9C"/></linearGradient>
+          <marker id="mFR1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#E74C3C"/></marker>
+          <marker id="mFR2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#3498DB"/></marker>
+          <marker id="mFR3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#9B59B6"/></marker>
+          <marker id="mFR4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="#1ABC9C"/></marker>
+          <filter id="sh10"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.16)"/></filter>
+        </defs>
+
+        <!-- HQ Router -->
+        <rect x="6" y="98" width="120" height="88" rx="10" fill="url(#hqRG)" filter="url(#sh10)"/>
+        <text x="66" y="124" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">HQ ROUTER</text>
+        <line x1="18" y1="130" x2="114" y2="130" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="66" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 102 → SW</text>
+        <text x="66" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 103 → SW</text>
+        <text x="66" y="171" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 104 → SW</text>
+
+        <!-- Frame Relay SWITCH (center) -->
+        <rect x="256" y="46" width="248" height="192" rx="14" fill="url(#frSwG)" filter="url(#sh10)"/>
+        <text x="380" y="74" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="800" fill="#fff">FRAME RELAY SWITCH</text>
+        <line x1="272" y1="82" x2="488" y2="82" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <!-- Routing table inside switch -->
+        <rect x="272" y="88" width="216" height="138" rx="8" fill="rgba(255,255,255,0.05)"/>
+        <text x="380" y="104" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="700" fill="#D4A017" letter-spacing="1">DLCI ROUTING TABLE</text>
+        <line x1="278" y1="110" x2="482" y2="110" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <text x="285" y="125" font-family="JetBrains Mono,monospace" font-size="8" fill="#90CAF9">In-Port  In-DLCI  Out-Port  Out-DLCI</text>
+        <line x1="278" y1="130" x2="482" y2="130" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <text x="285" y="145" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#E74C3C">Port 0     102    →  Port 1     201</text>
+        <text x="285" y="160" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#9B59B6">Port 0     103    →  Port 2     301</text>
+        <text x="285" y="175" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#1ABC9C">Port 0     104    →  Port 3     401</text>
+        <line x1="278" y1="182" x2="482" y2="182" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <text x="380" y="196" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">DLCI is locally significant —</text>
+        <text x="380" y="208" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">different DLCI numbers at each end</text>
+        <text x="380" y="220" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" fill="#90A4AE">can map to the same VC</text>
+
+        <!-- Arrows HQ → Switch -->
+        <line x1="126" y1="130" x2="254" y2="116" stroke="#E74C3C" stroke-width="1.8" marker-end="url(#mFR1)"/>
+        <text x="190" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#E74C3C">DLCI 102</text>
+        <line x1="126" y1="142" x2="254" y2="142" stroke="#9B59B6" stroke-width="1.8" marker-end="url(#mFR3)"/>
+        <text x="190" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#9B59B6">DLCI 103</text>
+        <line x1="126" y1="154" x2="254" y2="168" stroke="#1ABC9C" stroke-width="1.8" marker-end="url(#mFR4)"/>
+        <text x="190" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#1ABC9C">DLCI 104</text>
+
+        <!-- Branch Routers -->
+        <!-- Branch 1 -->
+        <rect x="630" y="16" width="124" height="72" rx="10" fill="url(#b1RG)" filter="url(#sh10)"/>
+        <text x="692" y="42" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">BRANCH 1</text>
+        <line x1="644" y1="50" x2="740" y2="50" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="692" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 201</text>
+        <text x="692" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">← VC from HQ</text>
+        <line x1="506" y1="100" x2="628" y2="52" stroke="#E74C3C" stroke-width="1.8" marker-end="url(#mFR1)"/>
+        <text x="567" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#E74C3C">DLCI 201</text>
+
+        <!-- Branch 2 -->
+        <rect x="630" y="112" width="124" height="72" rx="10" fill="url(#b2RG)" filter="url(#sh10)"/>
+        <text x="692" y="138" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">BRANCH 2</text>
+        <line x1="644" y1="146" x2="740" y2="146" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="692" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 301</text>
+        <text x="692" y="174" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">← VC from HQ</text>
+        <line x1="506" y1="142" x2="628" y2="148" stroke="#9B59B6" stroke-width="1.8" marker-end="url(#mFR3)"/>
+        <text x="567" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#9B59B6">DLCI 301</text>
+
+        <!-- Branch 3 -->
+        <rect x="630" y="206" width="124" height="72" rx="10" fill="url(#b3RG)" filter="url(#sh10)"/>
+        <text x="692" y="232" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="800" fill="#fff">BRANCH 3</text>
+        <line x1="644" y1="240" x2="740" y2="240" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        <text x="692" y="254" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#FFE082">DLCI 401</text>
+        <text x="692" y="268" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,0.7)">← VC from HQ</text>
+        <line x1="506" y1="186" x2="628" y2="230" stroke="#1ABC9C" stroke-width="1.8" marker-end="url(#mFR4)"/>
+        <text x="567" y="225" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#1ABC9C">DLCI 401</text>
+      </svg>
+    </div>
+
+    <p><strong>How DLCI Routes Data:</strong></p>
+    <ol class="steps">
+      <li><div class="step-num">1</div><span>HQ router sends a frame to Branch 1 with <strong>DLCI 102</strong> in the frame header.</span></li>
+      <li><div class="step-num">2</div><span>Frame enters the Frame Relay cloud. The switch reads the DLCI number and looks it up in its routing table.</span></li>
+      <li><div class="step-num">3</div><span>Table maps: <em>In DLCI 102 → Out DLCI 201</em>. The switch replaces the DLCI with 201 and forwards the frame to Branch 1's port.</span></li>
+      <li><div class="step-num">4</div><span>Branch 1 router receives the frame tagged with DLCI 201 and processes it as arriving on its local VC from HQ.</span></li>
+      <li><div class="step-num">5</div><span>DLCI is <em>locally significant</em> — the same VC uses different DLCI numbers at each end (102 at HQ, 201 at Branch 1).</span></li>
+    </ol>
+
+    <div class="note-box">
+      📌 <strong>DLCI Role Summary:</strong> DLCI acts like a <em>virtual "lane number"</em> on a shared highway. It tells each Frame Relay switch which exit ramp to use, ensuring data reaches the correct branch without dedicated physical circuits. DLCI values are <strong>locally significant</strong> — they mean different things at each router end of the same virtual circuit.
+    </div>
+  </div>
+</div>
+
+</div><!-- /body -->
+<div class="strip"></div>
+<div class="footer">
+  <div class="footer-l">Network Protocols &amp; Architecture (N.P.A) · Complete Assignment · April 2026</div>
+  <div class="footer-r">Abdul Haseeb Memon · 23BSCYS038</div>
+</div>
+</div>
+</body>
+</html>
